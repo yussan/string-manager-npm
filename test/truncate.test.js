@@ -15,5 +15,26 @@ describe('Truncate Module', () => {
       const res = truncate('haha', 4, '...')
       expect(res).to.deep.equal('haha')
     })
+    it('truncates long text with no spaces (issue #39)', () => {
+      const sample =
+        'asdasdasdasdasdasdasdassdasdsadasdasdasdasdasdasdasdaasdasdasdasdasdasdasdassdasdsadasdasdasdasdasdasdasdasdassdasdsadasdasdasdasdasdasdasdasdassdasdsadasdasdasdasdasdasdasdasdassdasdsadasdasdasdasdasdasdasdasdassdasdsadasd'
+      expect(truncate(sample)).to.deep.equal('asdasdasda')
+      expect(truncate(sample, 20, '...')).to.deep.equal('asdasdasdasdasdasdas...')
+    })
+    it('truncates README single-word example', () => {
+      expect(truncate('stringManager', 8, '...')).to.deep.equal('stringMa...')
+    })
+    it('handles word boundary at exact limit', () => {
+      expect(truncate('hello world', 5, '...')).to.deep.equal('hello...')
+    })
+    it('handles leading spaces before a long word', () => {
+      expect(truncate('   asdasdasdasd', 10, '...')).to.deep.equal('asdasda...')
+    })
+    it('handles all-space prefix within limit', () => {
+      expect(truncate('   hello world', 2, '...')).to.deep.equal('...')
+    })
+    it('handles limit of 0', () => {
+      expect(truncate('hello', 0, '...')).to.deep.equal('...')
+    })
   })
 })
